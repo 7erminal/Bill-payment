@@ -39,8 +39,8 @@ func containsIgnoreCase(s, substr string) bool {
 
 func ProcessBillPayment(c *beego.Controller, req requests.BillPaymentThirdPartyRequest) (responses.ThirdPartyBillPaymentResponse, error) {
 	host, _ := beego.AppConfig.String("thirdPartyBaseUrl")
-	prepaidId, _ := beego.AppConfig.String("hubtelPrepaidDepositID")
-	authorizationKey, _ := beego.AppConfig.String("authorizationKey")
+	prepaidId := req.PrepaidId
+	authorizationKey := req.AuthKey
 
 	logs.Info("Sending phone number ", req.PhoneNumber, " for network ", req.Network)
 
@@ -95,8 +95,8 @@ func ProcessBillPayment(c *beego.Controller, req requests.BillPaymentThirdPartyR
 
 func ProcessGhanaWaterBillPayment(c *beego.Controller, req requests.GhanaWaterBillPaymentThirdPartyRequest) (responses.ThirdPartyBillPaymentResponse, error) {
 	host, _ := beego.AppConfig.String("thirdPartyBaseUrl")
-	prepaidId, _ := beego.AppConfig.String("hubtelPrepaidDepositID")
-	authorizationKey, _ := beego.AppConfig.String("authorizationKey")
+	prepaidId := req.PrepaidId
+	authorizationKey := req.AuthKey
 
 	logs.Info("Sending phone number ", req.PhoneNumber)
 	logs.Info("Authorization Key: ", authorizationKey)
